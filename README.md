@@ -30,7 +30,7 @@ Responsável por:
 ## Adriel Pereira Monteiro
 
 GitHub:
-:contentReference[oaicite:0]{index=0}
+https://github.com/AdrielpMonteiro
 
 Responsável por:
 
@@ -117,7 +117,7 @@ topdown-22/
 
 Os assets do cenário foram baixados gratuitamente da plataforma:
 
-:contentReference[oaicite:1]{index=1}
+:contentReference[https://itch.io]{index=1}
 
 Utilizando versões free de assets pixel art.
 
@@ -176,8 +176,3 @@ Projeto desenvolvido para fins acadêmicos na disciplina de **Game Development**
 - Estruturação de Cena
 - Pixel Art Game Development
 
----
-
-# 📌 Repositório
-
-:contentReference[oaicite:2]{index=2}
