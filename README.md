@@ -117,7 +117,7 @@ topdown-22/
 
 Os assets do cenário foram baixados gratuitamente da plataforma:
 
-:contentReference[https://itch.io]{index=1}
+- https://itch.io
 
 Utilizando versões free de assets pixel art.
 
