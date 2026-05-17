@@ -9,6 +9,10 @@ O jogo consiste em um shooter top-down com sistema de combate, múltiplas armas,
 # 👥 Integrantes
 
 ## Joice Barbosa Santos
+
+GitHub:
+https://github.com/JoiceBsantos
+
 Responsável por:
 
 - Variedade de Arsenal
