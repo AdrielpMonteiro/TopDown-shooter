@@ -13,11 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://cb4kgvdg2x1dt" path="res://sprites/Characters/Male/walk_side.png" id="5_choun"]
 [ext_resource type="Texture2D" uid="uid://cducnoijifc8l" path="res://sprites/Enviroment/TX Struct.png" id="5_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://cu7diporrqqfd" path="res://sprites/Characters/Male/walk_up.png" id="6_ya4ey"]
-[ext_resource type="Texture2D" uid="uid://byabr1qxs60j1" path="res://sprites/Guns.png" id="7_o6xl0"]
-[ext_resource type="Script" uid="uid://ckfkv7auut7va" path="res://scripts/gun.gd" id="7_tipki"]
-[ext_resource type="PackedScene" uid="uid://l52mfraakg18" path="res://prefabs/bullet.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bximghepln36g" path="res://prefabs/enemy.tscn" id="10_choun"]
 [ext_resource type="Script" uid="uid://buvn1pbsvtn4x" path="res://scripts/spawner.gd" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://d18norif333vf" path="res://prefabs/shotgun.tscn" id="16_0ld40"]
+[ext_resource type="PackedScene" uid="uid://bnaxbcgo8da4x" path="res://prefabs/sniper.tscn" id="17_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://b5yut2odievym" path="res://prefabs/rocket_launcher.tscn" id="18_yc10j"]
+[ext_resource type="PackedScene" uid="uid://crukv5hs0jl2b" path="res://prefabs/machine_gun.tscn" id="19_jscy8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
 texture = ExtResource("1_trceg")
@@ -638,9 +639,6 @@ height = 26.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dp3eg"]
 radius = 7.0
 height = 22.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_choun"]
-radius = 12.0
 
 [node name="Main" type="Node2D" unique_id=568256886]
 metadata/_edit_lock_ = true
@@ -1359,12 +1357,15 @@ cena_do_inimigo = ExtResource("10_choun")
 
 [node name="Enemy" parent="Enemies" unique_id=1165634313 instance=ExtResource("10_choun")]
 position = Vector2(264, 153)
+armas_para_dropar = Array[PackedScene]([ExtResource("16_0ld40"), ExtResource("17_gqmmt"), ExtResource("18_yc10j"), ExtResource("19_jscy8")])
 
 [node name="Enemy2" parent="Enemies" unique_id=232903972 instance=ExtResource("10_choun")]
 position = Vector2(111, 68)
+armas_para_dropar = Array[PackedScene]([ExtResource("18_yc10j"), ExtResource("16_0ld40"), ExtResource("17_gqmmt"), ExtResource("19_jscy8")])
 
 [node name="Enemy3" parent="Enemies" unique_id=398119850 instance=ExtResource("10_choun")]
 position = Vector2(176, 89)
+armas_para_dropar = Array[PackedScene]([ExtResource("19_jscy8"), ExtResource("18_yc10j"), ExtResource("16_0ld40"), ExtResource("17_gqmmt")])
 
 [node name="Weapons" type="Node2D" parent="." unique_id=1865579366]
 
@@ -1372,119 +1373,14 @@ position = Vector2(176, 89)
 position = Vector2(345, 83)
 fire_time = 0.3
 
-[node name="Shotgun" type="Node2D" parent="Weapons" unique_id=1671041003]
+[node name="Shotgun" parent="Weapons" unique_id=2038219916 instance=ExtResource("16_0ld40")]
 position = Vector2(302, 168)
-script = ExtResource("7_tipki")
-bullet_scene = ExtResource("9_85g3d")
-fire_time = 1.5
-bullet_speed = 180.0
-damage = 30.0
-bullet_size = 1.5
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Weapons/Shotgun" unique_id=2013055874]
-position = Vector2(17, 1)
-texture = ExtResource("7_o6xl0")
-region_enabled = true
-region_rect = Rect2(28, 45, 20, 10)
-
-[node name="Bullet_Marker" type="Marker2D" parent="Weapons/Shotgun/Sprite2D" unique_id=843660150]
-position = Vector2(9, 0)
-
-[node name="Area2D" type="Area2D" parent="Weapons/Shotgun" unique_id=1392158546]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapons/Shotgun/Area2D" unique_id=663704227]
-position = Vector2(15, 2)
-shape = SubResource("CircleShape2D_choun")
-
-[node name="Timer" type="Timer" parent="Weapons/Shotgun" unique_id=977816456]
-
-[node name="Sniper" type="Node2D" parent="Weapons" unique_id=245301957]
+[node name="Sniper" parent="Weapons" unique_id=1472947119 instance=ExtResource("17_gqmmt")]
 position = Vector2(102, 146)
-script = ExtResource("7_tipki")
-bullet_scene = ExtResource("9_85g3d")
-fire_time = 1.5
-bullet_speed = 500.0
-damage = 80.0
-bullet_size = 0.7
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Weapons/Sniper" unique_id=347625907]
-position = Vector2(17, 1)
-texture = ExtResource("7_o6xl0")
-region_enabled = true
-region_rect = Rect2(53, 2, 16, 11)
-
-[node name="Bullet_Marker" type="Marker2D" parent="Weapons/Sniper/Sprite2D" unique_id=178256226]
-position = Vector2(9, 0)
-
-[node name="Area2D" type="Area2D" parent="Weapons/Sniper" unique_id=357734419]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapons/Sniper/Area2D" unique_id=1774073645]
-position = Vector2(15, 2)
-shape = SubResource("CircleShape2D_choun")
-
-[node name="Timer" type="Timer" parent="Weapons/Sniper" unique_id=8306825]
-
-[node name="RocketLauncher" type="Node2D" parent="Weapons" unique_id=88090681]
+[node name="RocketLauncher" parent="Weapons" unique_id=1354165925 instance=ExtResource("18_yc10j")]
 position = Vector2(230, 38)
-script = ExtResource("7_tipki")
-bullet_scene = ExtResource("9_85g3d")
-fire_time = 2.0
-bullet_speed = 120.0
-damage = 100.0
-bullet_size = 3.0
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Weapons/RocketLauncher" unique_id=1586683408]
-position = Vector2(17, 1)
-texture = ExtResource("7_o6xl0")
-region_enabled = true
-region_rect = Rect2(6, 45, 20, 10)
-
-[node name="Bullet_Marker" type="Marker2D" parent="Weapons/RocketLauncher/Sprite2D" unique_id=384403690]
-position = Vector2(9, 0)
-
-[node name="Area2D" type="Area2D" parent="Weapons/RocketLauncher" unique_id=2070474733]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapons/RocketLauncher/Area2D" unique_id=1270971837]
-position = Vector2(15, 2)
-shape = SubResource("CircleShape2D_choun")
-
-[node name="Timer" type="Timer" parent="Weapons/RocketLauncher" unique_id=1456759508]
-
-[node name="MachineGun" type="Node2D" parent="Weapons" unique_id=1456137841]
+[node name="MachineGun" parent="Weapons" unique_id=1120938088 instance=ExtResource("19_jscy8")]
 position = Vector2(40, 42)
-script = ExtResource("7_tipki")
-bullet_scene = ExtResource("9_85g3d")
-fire_time = 0.08
-bullet_speed = 220.0
-damage = 5.0
-bullet_size = 0.8
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Weapons/MachineGun" unique_id=167839053]
-position = Vector2(17, 1)
-texture = ExtResource("7_o6xl0")
-region_enabled = true
-region_rect = Rect2(6, 60, 20, 9)
-
-[node name="Bullet_Marker" type="Marker2D" parent="Weapons/MachineGun/Sprite2D" unique_id=1462818760]
-position = Vector2(9, 0)
-
-[node name="Area2D" type="Area2D" parent="Weapons/MachineGun" unique_id=1671864413]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapons/MachineGun/Area2D" unique_id=41519377]
-position = Vector2(15, 2)
-shape = SubResource("CircleShape2D_choun")
-
-[node name="Timer" type="Timer" parent="Weapons/MachineGun" unique_id=412181328]
-
-[connection signal="area_entered" from="Weapons/Shotgun/Area2D" to="Weapons/Shotgun" method="_on_area_2d_area_entered"]
-[connection signal="timeout" from="Weapons/Shotgun/Timer" to="Weapons/Shotgun" method="_on_timer_timeout"]
-[connection signal="area_entered" from="Weapons/Sniper/Area2D" to="Weapons/Sniper" method="_on_area_2d_area_entered"]
-[connection signal="timeout" from="Weapons/Sniper/Timer" to="Weapons/Sniper" method="_on_timer_timeout"]
-[connection signal="area_entered" from="Weapons/RocketLauncher/Area2D" to="Weapons/RocketLauncher" method="_on_area_2d_area_entered"]
-[connection signal="timeout" from="Weapons/RocketLauncher/Timer" to="Weapons/RocketLauncher" method="_on_timer_timeout"]
-[connection signal="area_entered" from="Weapons/MachineGun/Area2D" to="Weapons/MachineGun" method="_on_area_2d_area_entered"]
-[connection signal="timeout" from="Weapons/MachineGun/Timer" to="Weapons/MachineGun" method="_on_timer_timeout"]

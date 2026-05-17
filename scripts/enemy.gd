@@ -61,14 +61,24 @@ func _on_area_entered(area: Area2D) -> void:
 	pass
 
 func die():
-	if not is_alive: return # Evita executar a morte duas vezes caso seja atingido por duas balas juntas
+	if not is_alive: return 
 	is_alive = false 
 	
-	# REINTRODUZINDO A LÓGICA DO DROP
-	if randf() <= chance_de_drop and armas_para_dropar.size() > 0:
-		var arma_sorteada = armas_para_dropar[randi() % armas_para_dropar.size()]
-		if arma_sorteada:
-			var arma_instancia = arma_sorteada.instantiate()
+	# SISTEMA DE LOOT COM OS NOMES EXATOS DA SUA FOTO
+	if randf() <= chance_de_drop:
+		var lista_armas = [
+			"res://prefabs/pistol.tscn",
+			"res://prefabs/machine_gun.tscn",
+			"res://prefabs/rocket_launcher.tscn",
+			"res://prefabs/shotgun.tscn",
+			"res://prefabs/sniper.tscn"
+		]
+		
+		var caminho_arma_sorteada = lista_armas[randi() % lista_armas.size()]
+		var arma_resource = load(caminho_arma_sorteada)
+		
+		if arma_resource:
+			var arma_instancia = arma_resource.instantiate()
 			arma_instancia.global_position = global_position
 			get_tree().current_scene.call_deferred("add_child", arma_instancia)
 

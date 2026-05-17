@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bnaxbcgo8da4x"]
+
+[ext_resource type="Script" uid="uid://ckfkv7auut7va" path="res://scripts/gun.gd" id="1_soxn1"]
+[ext_resource type="PackedScene" uid="uid://l52mfraakg18" path="res://prefabs/bullet.tscn" id="2_4ovfl"]
+[ext_resource type="Texture2D" uid="uid://byabr1qxs60j1" path="res://sprites/Guns.png" id="3_qlocj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_choun"]
+radius = 12.0
+
+[node name="Sniper" type="Node2D" unique_id=1472947119]
+script = ExtResource("1_soxn1")
+bullet_scene = ExtResource("2_4ovfl")
+fire_time = 1.5
+bullet_speed = 500.0
+damage = 80.0
+bullet_size = 0.7
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2004001933]
+position = Vector2(17, 1)
+texture = ExtResource("3_qlocj")
+region_enabled = true
+region_rect = Rect2(53, 2, 16, 11)
+
+[node name="Bullet_Marker" type="Marker2D" parent="Sprite2D" unique_id=1567917168]
+position = Vector2(9, 0)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=451181664]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=543445015]
+position = Vector2(15, 2)
+shape = SubResource("CircleShape2D_choun")
+
+[node name="Timer" type="Timer" parent="." unique_id=929776206]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
